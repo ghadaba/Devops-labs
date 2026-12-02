@@ -1,0 +1,21 @@
+filebeat.modules:
+  - module: apache
+    access:
+      enabled: true
+      var.paths: ["/var/log/apache2/access_log"]
+    error:
+      enabled: true
+      var.paths: ["/var/log/apache2/error_log"]
+
+setup.kibana:
+  host: "http://kibana:5601"
+
+setup.ilm.enabled: false
+setup.template.name: "filebeat"
+setup.template.pattern: "filebeat-*"
+
+output.elasticsearch:
+  hosts: ["http://elasticsearch:9200"]
+  index: "filebeat-%{[agent.version]}-%{+yyyy.MM.dd}"
+
+logging.level: info

@@ -1,0 +1,7 @@
+Release : {{ .Release.Name }}
+Namespace : {{ .Release.Namespace }}
+
+Vérifier les trois méthodes :
+  kubectl logs -n {{ .Release.Namespace }} deployment/{{ .Release.Name }}-env
+  kubectl logs -n {{ .Release.Namespace }} deployment/{{ .Release.Name }}-volume
+  kubectl logs -n {{ .Release.Namespace }} deployment/{{ .Release.Name }}-args

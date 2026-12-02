@@ -1,0 +1,10 @@
+app:
+  name: myapp
+  env: dev
+
+config:
+  color: yellow
+
+secret:
+  username: admin
+  password: ""

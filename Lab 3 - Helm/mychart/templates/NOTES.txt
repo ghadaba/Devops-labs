@@ -1,0 +1,7 @@
+Release : {{ .Release.Name }}
+Namespace : {{ .Release.Namespace }}
+Service : {{ include "mychart.fullname" . }}-service:{{ .Values.service.port }}
+
+Pour tester :
+  kubectl port-forward -n {{ .Release.Namespace }} service/{{ include "mychart.fullname" . }}-service 8081:{{ .Values.service.port }}
+  Ouvrir http://127.0.0.1:8081/

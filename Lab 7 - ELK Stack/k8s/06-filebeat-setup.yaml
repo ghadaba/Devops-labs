@@ -1,0 +1,36 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: filebeat-setup
+  namespace: lab-7-elk
+spec:
+  backoffLimit: 1
+  activeDeadlineSeconds: 300
+  ttlSecondsAfterFinished: 3600
+  template:
+    spec:
+      restartPolicy: Never
+      containers:
+        - name: filebeat-setup
+          image: docker.elastic.co/beats/filebeat:9.5.7
+          command:
+            - filebeat
+            - setup
+            - -e
+            - --strict.perms=false
+          resources:
+            requests:
+              cpu: 50m
+              memory: 64Mi
+            limits:
+              cpu: 500m
+              memory: 256Mi
+          volumeMounts:
+            - name: config
+              mountPath: /usr/share/filebeat/filebeat.yml
+              subPath: filebeat.yml
+              readOnly: true
+      volumes:
+        - name: config
+          configMap:
+            name: filebeat-config

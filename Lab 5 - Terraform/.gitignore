@@ -1,0 +1,5 @@
+**/.terraform/*
+**/*.tfstate
+**/*.tfstate.*
+**/hello.txt
+04-modules/*.html

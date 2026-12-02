@@ -1,0 +1,18 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: lab-7-elk
+---
+apiVersion: v1
+kind: ResourceQuota
+metadata:
+  name: elk-quota
+  namespace: lab-7-elk
+spec:
+  hard:
+    requests.cpu: "2"
+    requests.memory: 1536Mi
+    requests.storage: 4Gi
+    limits.cpu: "6"
+    limits.memory: 2560Mi
+    persistentvolumeclaims: "2"

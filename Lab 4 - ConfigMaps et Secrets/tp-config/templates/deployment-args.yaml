@@ -1,0 +1,42 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ .Release.Name }}-args
+  labels:
+    app.kubernetes.io/instance: {{ .Release.Name }}
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: args-demo
+      app.kubernetes.io/instance: {{ .Release.Name }}
+  template:
+    metadata:
+      labels:
+        app: args-demo
+        app.kubernetes.io/instance: {{ .Release.Name }}
+    spec:
+      containers:
+        - name: app
+          image: busybox:1.36.1
+          command:
+            - sh
+            - -c
+          args:
+            - |
+              echo "Running with user=$(cat /secret/username) and color=$(cat /config/color)"
+              sleep 360000
+          volumeMounts:
+            - name: secret-volume
+              mountPath: /secret
+              readOnly: true
+            - name: config-volume
+              mountPath: /config
+              readOnly: true
+      volumes:
+        - name: secret-volume
+          secret:
+            secretName: {{ .Release.Name }}-secret
+        - name: config-volume
+          configMap:
+            name: {{ .Release.Name }}-config

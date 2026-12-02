@@ -1,0 +1,11 @@
+# Terraform state and downloaded providers can contain local or sensitive data.
+**/.terraform/
+**/*.tfstate
+**/*.tfstate.*
+
+# Generated Terraform outputs.
+Lab 5 - Terraform/01-hello-world/hello.txt
+Lab 5 - Terraform/04-modules/*.html
+
+# This historical capture contains a demo secret and a Windows user path.
+Lab 4 - ConfigMaps et Secrets/captures/02-env.png
